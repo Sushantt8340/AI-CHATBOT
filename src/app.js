@@ -61,9 +61,10 @@ function calculate({ operation, a, b }) {
 
 async function currentWeather({ city }) {
   console.log("Weather tool called");
-  const url = new URL("https://api.weatherapi.com/v1/current.json");
-  url.searchParams.set("key", process.env.WEATHER_API_KEY);
+  const url = new URL("https://api.openweathermap.org/data/2.5/weather");
   url.searchParams.set("q", city);
+  url.searchParams.set("appid", process.env.WEATHER_API_KEY);
+  url.searchParams.set("units", "metric");
   const response = await fetch(url);
   if (!response.ok) throw new Error(await response.text());
   return response.text();
