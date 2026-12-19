@@ -376,7 +376,14 @@
             min-height: 18px;
         }
 
-        .lock-btn {
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lock-btn,
+        .voice-toggle-btn {
             background: transparent;
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
@@ -384,12 +391,87 @@
             border-radius: 6px;
             font-size: 13px;
             cursor: pointer;
-            transition: background 0.2s, color 0.2s;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
         }
 
-        .lock-btn:hover {
+        .lock-btn:hover,
+        .voice-toggle-btn:hover {
             background-color: var(--hover-color);
             color: var(--text-color);
+        }
+
+        .voice-toggle-btn.active {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background-color: rgba(16, 163, 127, 0.12);
+        }
+
+        .mic-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 8px;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .mic-btn:hover {
+            background-color: var(--hover-color);
+            color: var(--text-color);
+        }
+
+        .mic-btn.listening {
+            background-color: rgba(239, 68, 68, 0.18);
+            border-color: #ef4444;
+            color: #ef4444;
+            animation: micPulse 1.2s infinite;
+        }
+
+        @keyframes micPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+        }
+
+        .ai-message-body {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 75%;
+        }
+
+        .message.ai .ai-message-body .message-content {
+            max-width: 100%;
+        }
+
+        .speak-btn {
+            align-self: flex-start;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .speak-btn:hover {
+            background-color: var(--hover-color);
+            color: var(--text-color);
+        }
+
+        .speak-btn.speaking {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
         }
     </style>
 </head>
@@ -429,7 +511,10 @@
     <div class="main-container">
         <div class="chat-header">
             <span id="headerTitle">ChatGPT AI Assistant</span>
-            <button id="lockAppBtn" class="lock-btn" title="Lock Assistant">Lock</button>
+            <div class="header-actions">
+                <button id="autoSpeakBtn" class="voice-toggle-btn" title="Toggle Auto Text-to-Speech">Auto Voice: Off</button>
+                <button id="lockAppBtn" class="lock-btn" title="Lock Assistant">Lock</button>
+            </div>
         </div>
 
         <div class="chat-messages" id="chatMessages">
@@ -442,6 +527,9 @@
         <div class="input-container">
             <div class="input-box-wrapper">
                 <textarea id="userInput" rows="1" placeholder="Message ChatGPT..."></textarea>
+                <button id="micBtn" class="mic-btn" type="button" title="Speak (Speech to Text)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                </button>
                 <button id="sendBtn" class="send-btn" disabled>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
                 </button>
@@ -670,6 +758,11 @@
                     contentDiv.innerHTML = aiReply;
                 }
 
+                const speakBtn = attachSpeakButton(aiMessageDiv, aiReply);
+                if (autoSpeak && response.ok) {
+                    speakText(aiReply, speakBtn);
+                }
+
                 session.messages.push({ sender: 'ai', text: aiReply });
                 saveAndRefresh();
 
@@ -679,6 +772,148 @@
             }
 
             scrollToBottom();
+        }
+
+        const autoSpeakBtn = document.getElementById('autoSpeakBtn');
+        const micBtn = document.getElementById('micBtn');
+        let autoSpeak = localStorage.getItem('auto_speak') === 'true';
+        let activeSpeakBtn = null;
+
+        function updateAutoSpeakUI() {
+            autoSpeakBtn.classList.toggle('active', autoSpeak);
+            autoSpeakBtn.textContent = autoSpeak ? 'Auto Voice: On' : 'Auto Voice: Off';
+        }
+        updateAutoSpeakUI();
+
+        autoSpeakBtn.addEventListener('click', () => {
+            autoSpeak = !autoSpeak;
+            localStorage.setItem('auto_speak', String(autoSpeak));
+            updateAutoSpeakUI();
+            if (!autoSpeak && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                resetActiveSpeakBtn();
+            }
+        });
+
+        function resetActiveSpeakBtn() {
+            if (activeSpeakBtn) {
+                activeSpeakBtn.classList.remove('speaking');
+                activeSpeakBtn.textContent = '🔊 Listen';
+                activeSpeakBtn = null;
+            }
+        }
+
+        function stripMarkdownForSpeech(text) {
+            return String(text || '')
+                .replace(/```[\s\S]*?```/g, ' code block ')
+                .replace(/`([^`]+)`/g, '$1')
+                .replace(/!\[.*?\]\(.*?\)/g, '')
+                .replace(/\[([^\]]+)\]\(.*?\)/g, '$1')
+                .replace(/[#>*_~|]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function speakText(text, btn) {
+            if (!('speechSynthesis' in window)) {
+                alert('Text-to-Speech is not supported in this browser.');
+                return;
+            }
+            const wasSameButton = activeSpeakBtn === btn && window.speechSynthesis.speaking;
+            window.speechSynthesis.cancel();
+            resetActiveSpeakBtn();
+            if (wasSameButton) return;
+
+            const cleanText = stripMarkdownForSpeech(text);
+            if (!cleanText) return;
+
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'en-IN';
+            utterance.rate = 1;
+            if (btn) {
+                btn.classList.add('speaking');
+                btn.textContent = '⏹ Stop';
+                activeSpeakBtn = btn;
+            }
+            utterance.onend = resetActiveSpeakBtn;
+            utterance.onerror = resetActiveSpeakBtn;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function attachSpeakButton(messageDiv, text) {
+            const bodyDiv = messageDiv.querySelector('.ai-message-body');
+            if (!bodyDiv) return null;
+            let btn = bodyDiv.querySelector('.speak-btn');
+            if (!btn) {
+                btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'speak-btn';
+                btn.textContent = '🔊 Listen';
+                bodyDiv.appendChild(btn);
+            }
+            btn.onclick = () => speakText(text, btn);
+            return btn;
+        }
+
+        // Speech-to-Text (Mic Input)
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition = null;
+        let isListening = false;
+
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.lang = 'en-IN';
+            recognition.interimResults = true;
+            recognition.continuous = false;
+
+            let baseText = '';
+
+            recognition.onstart = () => {
+                isListening = true;
+                baseText = userInput.value ? userInput.value + ' ' : '';
+                micBtn.classList.add('listening');
+                micBtn.title = 'Listening... Click to stop';
+            };
+
+            recognition.onresult = (event) => {
+                let transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+                userInput.value = (baseText + transcript).trimStart();
+                userInput.style.height = 'auto';
+                userInput.style.height = userInput.scrollHeight + 'px';
+                sendBtn.disabled = userInput.value.trim() === '';
+            };
+
+            recognition.onend = () => {
+                isListening = false;
+                micBtn.classList.remove('listening');
+                micBtn.title = 'Speak (Speech to Text)';
+            };
+
+            recognition.onerror = () => {
+                isListening = false;
+                micBtn.classList.remove('listening');
+                micBtn.title = 'Speak (Speech to Text)';
+            };
+
+            micBtn.addEventListener('click', () => {
+                if (isListening) {
+                    recognition.stop();
+                } else {
+                    if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+                        resetActiveSpeakBtn();
+                    }
+                    recognition.start();
+                }
+            });
+        } else {
+            micBtn.title = 'Speech-to-Text not supported in this browser';
+            micBtn.addEventListener('click', () => {
+                alert('Speech-to-Text is not supported in this browser. Please use Chrome or Edge.');
+            });
         }
 
         function appendMessageNode(text, sender, isLoading = false) {
@@ -693,11 +928,14 @@
             } else {
                 messageDiv.innerHTML = `
                     <div class="avatar ai-avatar">AI</div>
-                    <div class="message-content">${isLoading ? text : escapeHTML(text)}</div>
+                    <div class="ai-message-body">
+                        <div class="message-content">${isLoading ? text : escapeHTML(text)}</div>
+                    </div>
                 `;
                 const contentDiv = messageDiv.querySelector('.message-content');
                 if (!isLoading) {
                     contentDiv.innerHTML = marked.parse(escapeHTML(text));
+                    attachSpeakButton(messageDiv, text);
                 }
             }
 

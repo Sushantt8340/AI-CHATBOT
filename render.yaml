@@ -13,3 +13,5 @@ services:
         sync: false
       - key: APP_PASSKEY
         sync: false
+      - key: WEATHER_API_KEY
+        sync: false
