@@ -51,18 +51,72 @@
             color: var(--text-color);
             display: flex;
             height: 100vh;
+            height: 100dvh;
             overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
 
         /* Sidebar Styling */
         .sidebar {
             width: 260px;
+            flex-shrink: 0;
             background-color: var(--sidebar-bg);
             display: flex;
             flex-direction: column;
             padding: 10px;
             border-right: 1px solid var(--border-color);
-            transition: transform 0.3s ease;
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-header-mobile {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 4px 12px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-brand {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .sidebar-close-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .sidebar-close-btn:hover {
+            background-color: var(--hover-color);
+            color: var(--text-color);
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(2px);
+            z-index: 899;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .sidebar-backdrop.visible {
+            display: block;
+            opacity: 1;
         }
 
         .new-chat-btn {
@@ -126,6 +180,7 @@
         /* Main Chat Area */
         .main-container {
             flex: 1;
+            min-width: 0;
             display: flex;
             flex-direction: column;
             height: 100%;
@@ -133,7 +188,7 @@
         }
 
         .chat-header {
-            padding: 15px 20px;
+            padding: 12px 20px;
             font-size: 16px;
             font-weight: 600;
             border-bottom: 1px solid var(--border-color);
@@ -141,6 +196,42 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
+            min-height: 56px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        #headerTitle {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .menu-toggle-btn {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background 0.2s;
+        }
+
+        .menu-toggle-btn:hover {
+            background-color: var(--hover-color);
         }
 
         .chat-messages {
@@ -172,7 +263,9 @@
             padding: 12px 18px;
             border-radius: 12px;
             max-width: 75%;
+            min-width: 0;
             word-break: break-word;
+            overflow-wrap: anywhere;
         }
 
         .message.ai .message-content {
@@ -218,7 +311,10 @@
         }
 
         .message.ai .message-content table {
+            display: block;
             width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
             border-collapse: collapse;
             margin: 10px 0;
             font-size: 14px;
@@ -348,9 +444,131 @@
         }
 
         /* Responsive Design */
+        .btn-label-mobile {
+            display: none;
+        }
+
         @media (max-width: 768px) {
             .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 280px;
+                max-width: 82vw;
+                z-index: 900;
+                visibility: hidden;
+                transform: translateX(-100%);
+                transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.28s;
+                box-shadow: 4px 0 24px rgba(0, 0, 0, 0.35);
+            }
+
+            .sidebar.open {
+                visibility: visible;
+                transform: translateX(0);
+            }
+
+            .sidebar-header-mobile {
+                display: flex;
+            }
+
+            .menu-toggle-btn {
+                display: inline-flex;
+            }
+
+            .chat-header {
+                padding: 10px 12px;
+                font-size: 15px;
+                gap: 8px;
+            }
+
+            .header-actions {
+                gap: 6px;
+                flex-shrink: 0;
+            }
+
+            .lock-btn,
+            .voice-toggle-btn {
+                padding: 6px 9px;
+                font-size: 12px;
+                white-space: nowrap;
+            }
+
+            .chat-messages {
+                padding: 14px 12px 110px;
+                gap: 18px;
+            }
+
+            .message {
+                gap: 10px;
+                font-size: 14.5px;
+            }
+
+            .avatar {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+            }
+
+            .message-content {
+                max-width: calc(100% - 38px);
+                padding: 10px 14px;
+            }
+
+            .ai-message-body {
+                max-width: calc(100% - 38px);
+            }
+
+            .input-container {
+                padding: 10px 12px max(12px, env(safe-area-inset-bottom));
+            }
+
+            .input-box-wrapper {
+                padding: 8px 10px 8px 12px;
+                border-radius: 14px;
+            }
+
+            textarea {
+                font-size: 16px;
+            }
+
+            .mic-btn,
+            .send-btn {
+                width: 36px;
+                height: 36px;
+                flex-shrink: 0;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .btn-label-desktop {
                 display: none;
+            }
+
+            .btn-label-mobile {
+                display: inline;
+            }
+
+            .lock-btn,
+            .voice-toggle-btn {
+                padding: 6px 9px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .lock-btn,
+            .voice-toggle-btn {
+                padding: 5px 8px;
+                font-size: 11.5px;
+            }
+
+            .passkey-card {
+                padding: 22px 18px;
+            }
+
+            .passkey-input {
+                font-size: 16px;
             }
         }
 
@@ -541,6 +759,7 @@
             flex-direction: column;
             gap: 8px;
             max-width: 75%;
+            min-width: 0;
         }
 
         .message.ai .ai-message-body .message-content {
@@ -602,8 +821,15 @@
         </div>
     </div>
 
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
     <!-- Sidebar -->
-    <div class="sidebar">
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header-mobile">
+            <span class="sidebar-brand">Chat History</span>
+            <button type="button" id="closeSidebarBtn" class="sidebar-close-btn" aria-label="Close sidebar">&times;</button>
+        </div>
         <button class="new-chat-btn" onclick="startNewChat()">
             <span>+</span> New chat
         </button>
@@ -616,11 +842,16 @@
     <!-- Main Chat Window -->
     <div class="main-container">
         <div class="chat-header">
-            <span id="headerTitle">ChatGPT AI Assistant</span>
+            <div class="header-left">
+                <button type="button" id="menuToggleBtn" class="menu-toggle-btn" aria-label="Open chat history" title="Menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <span id="headerTitle">ChatGPT AI Assistant</span>
+            </div>
             <div class="header-actions">
-                <button id="themeToggleBtn" class="voice-toggle-btn" title="Switch Light / Night Mode">☀️ Light</button>
-                <button id="autoSpeakBtn" class="voice-toggle-btn" title="Toggle Auto Text-to-Speech">Auto Voice: Off</button>
-                <button id="lockAppBtn" class="lock-btn" title="Lock Assistant">Lock</button>
+                <button id="themeToggleBtn" class="voice-toggle-btn" title="Switch Light / Night Mode"><span class="btn-label-desktop">☀️ Light</span><span class="btn-label-mobile">☀️</span></button>
+                <button id="autoSpeakBtn" class="voice-toggle-btn" title="Toggle Auto Text-to-Speech"><span class="btn-label-desktop">Auto Voice: Off</span><span class="btn-label-mobile">🔊 Off</span></button>
+                <button id="lockAppBtn" class="lock-btn" title="Lock Assistant"><span class="btn-label-desktop">Lock</span><span class="btn-label-mobile">🔒</span></button>
             </div>
         </div>
 
@@ -657,6 +888,29 @@
         const passkeySubmitBtn = document.getElementById('passkeySubmitBtn');
         const togglePasskeyBtn = document.getElementById('togglePasskeyBtn');
         const lockAppBtn = document.getElementById('lockAppBtn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+        const menuToggleBtn = document.getElementById('menuToggleBtn');
+        const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+
+        function openSidebar() {
+            sidebar.classList.add('open');
+            sidebarBackdrop.classList.add('visible');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            sidebarBackdrop.classList.remove('visible');
+        }
+
+        menuToggleBtn.addEventListener('click', openSidebar);
+        closeSidebarBtn.addEventListener('click', closeSidebar);
+        sidebarBackdrop.addEventListener('click', closeSidebar);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+                closeSidebar();
+            }
+        });
 
         const apiBaseUrl = (window.CHAT_API_URL || '').replace(/\/$/, '');
         let currentPasskey = sessionStorage.getItem('app_passkey') || '';
@@ -758,6 +1012,7 @@
             chatMessages.innerHTML = '';
             appendMessageNode(WELCOME_MESSAGE, 'ai');
             renderHistory();
+            closeSidebar();
         }
 
         // Load specific session
@@ -775,6 +1030,7 @@
                 appendMessageNode(msg.text, msg.sender);
             });
             renderHistory();
+            closeSidebar();
         }
 
         // Auto-resize textarea
@@ -888,10 +1144,10 @@
         function applyTheme(theme) {
             if (theme === 'light') {
                 document.documentElement.setAttribute('data-theme', 'light');
-                themeToggleBtn.textContent = '🌙 Night';
+                themeToggleBtn.innerHTML = '<span class="btn-label-desktop">🌙 Night</span><span class="btn-label-mobile">🌙</span>';
             } else {
                 document.documentElement.removeAttribute('data-theme');
-                themeToggleBtn.textContent = '☀️ Light';
+                themeToggleBtn.innerHTML = '<span class="btn-label-desktop">☀️ Light</span><span class="btn-label-mobile">☀️</span>';
             }
             localStorage.setItem('app_theme', theme);
         }
@@ -907,7 +1163,9 @@
 
         function updateAutoSpeakUI() {
             autoSpeakBtn.classList.toggle('active', autoSpeak);
-            autoSpeakBtn.textContent = autoSpeak ? 'Auto Voice: On' : 'Auto Voice: Off';
+            autoSpeakBtn.innerHTML = autoSpeak
+                ? '<span class="btn-label-desktop">Auto Voice: On</span><span class="btn-label-mobile">🔊 On</span>'
+                : '<span class="btn-label-desktop">Auto Voice: Off</span><span class="btn-label-mobile">🔊 Off</span>';
         }
         updateAutoSpeakUI();
 
