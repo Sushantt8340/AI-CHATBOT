@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ChatGPT Clone - AI Assistant</title>
     <script src="./config.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.js"></script>
-    <script>if (typeof marked === 'undefined') {
-        window.marked = {parse: function(text) { return text; }};
-    }
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        if (typeof marked !== 'undefined' && marked.setOptions) {
+            marked.setOptions({ gfm: true, breaks: true });
+        }
     </script>
     <style>
         :root {
@@ -178,6 +179,90 @@
             background-color: transparent;
             padding: 0;
             color: var(--text-color);
+        }
+
+        .message.ai .message-content p {
+            margin-bottom: 10px;
+        }
+
+        .message.ai .message-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .message.ai .message-content h1,
+        .message.ai .message-content h2,
+        .message.ai .message-content h3,
+        .message.ai .message-content h4 {
+            margin: 14px 0 8px;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .message.ai .message-content h1 { font-size: 1.25em; }
+        .message.ai .message-content h2 { font-size: 1.15em; }
+        .message.ai .message-content h3 { font-size: 1.05em; }
+
+        .message.ai .message-content ul,
+        .message.ai .message-content ol {
+            margin: 8px 0 10px 22px;
+        }
+
+        .message.ai .message-content li {
+            margin-bottom: 4px;
+        }
+
+        .message.ai .message-content hr {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 12px 0;
+        }
+
+        .message.ai .message-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .message.ai .message-content th,
+        .message.ai .message-content td {
+            border: 1px solid var(--border-color);
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        .message.ai .message-content th {
+            background-color: var(--input-bg);
+            font-weight: 600;
+        }
+
+        .message.ai .message-content pre {
+            background-color: var(--sidebar-bg);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+
+        .message.ai .message-content code {
+            font-family: Consolas, Monaco, monospace;
+            font-size: 13px;
+            background-color: var(--input-bg);
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        .message.ai .message-content pre code {
+            background: transparent;
+            padding: 0;
+        }
+
+        .message.ai .message-content blockquote {
+            border-left: 3px solid var(--accent-color);
+            padding-left: 12px;
+            color: var(--text-secondary);
+            margin: 8px 0;
         }
 
         .avatar {
@@ -774,10 +859,10 @@
                 let aiReply = "No response received.";
                 if (response.ok) {
                     aiReply = data.response || aiReply;
-                    contentDiv.innerHTML = marked.parse(aiReply);
+                    contentDiv.innerHTML = renderMarkdown(aiReply);
                 } else {
                     aiReply = "Error: " + (data.error || "Something went wrong.");
-                    contentDiv.innerHTML = aiReply;
+                    contentDiv.innerHTML = escapeHTML(aiReply);
                 }
 
                 const speakBtn = attachSpeakButton(aiMessageDiv, aiReply);
@@ -975,7 +1060,7 @@
                 `;
                 const contentDiv = messageDiv.querySelector('.message-content');
                 if (!isLoading) {
-                    contentDiv.innerHTML = marked.parse(escapeHTML(text));
+                    contentDiv.innerHTML = renderMarkdown(text);
                     attachSpeakButton(messageDiv, text);
                 }
             }
@@ -1003,6 +1088,13 @@
 
         function scrollToBottom() {
             chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function renderMarkdown(text) {
+            if (typeof marked !== 'undefined' && marked.parse) {
+                return marked.parse(text);
+            }
+            return escapeHTML(text).replace(/\n/g, '<br>');
         }
 
         function escapeHTML(str) {
