@@ -1,94 +1,108 @@
 
 <div align="center">
 
-# 🤖 AI Chatbot
+# 🤖 AI Chatbot — Intelligent AI Assistant
 
-### Your Intelligent AI Assistant — Chat, Calculate & Create
+### Chat • Calculate • Explore • Generate Websites
 
-A modern AI-powered conversational assistant built with JavaScript, Node.js, Express.js and Groq AI. Designed to provide intelligent responses, perform real-time tool-based tasks, and assist with website generation through natural language.
+An AI-powered conversational assistant built using JavaScript, Node.js, Express.js and Groq AI.
+
+Interact with an intelligent assistant, perform calculations, get live weather information, convert currencies and experiment with AI-powered website generation — all through a simple ChatGPT-inspired interface.
 
 <br/>
 
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow?style=for-the-badge&logo=javascript&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-Runtime-green?style=for-the-badge&logo=node.js&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow?style=for-the-badge&logo=javascript)
+![Node.js](https://img.shields.io/badge/Node.js-18+-green?style=for-the-badge&logo=node.js)
 ![Express](https://img.shields.io/badge/Express.js-Backend-black?style=for-the-badge&logo=express)
-![Groq](https://img.shields.io/badge/Groq-AI_Inference-orange?style=for-the-badge)
-![OpenAI SDK](https://img.shields.io/badge/OpenAI-SDK-412991?style=for-the-badge&logo=openai&logoColor=white)
+![Groq AI](https://img.shields.io/badge/Groq-AI-orange?style=for-the-badge)
+![OpenAI SDK](https://img.shields.io/badge/OpenAI-SDK-purple?style=for-the-badge&logo=openai)
 
 <br/>
 
-<a href="https://github.com/Sushantt8340/AI-CHATBOT">
-<img src="https://img.shields.io/badge/GitHub-View_Repository-181717?style=for-the-badge&logo=github" />
-</a>
+[GitHub Repository](https://github.com/Sushantt8340/AI-CHATBOT) •
+[LinkedIn](https://linkedin.com/in/sushant777)
 
 </div>
 
 ---
 
-## 🚀 Overview
+## 📌 Overview
 
-**AI Chatbot** is an interactive AI-powered web application that allows users to communicate with an intelligent assistant through a clean, ChatGPT-inspired interface.
+AI Chatbot is a full-stack AI-powered web application that provides an interactive conversational experience using Large Language Models (LLMs).
 
-Unlike a basic rule-based chatbot, this application connects to the Groq AI inference API to generate contextual responses and execute tasks using AI function calling.
+Unlike traditional rule-based chatbots, this application uses Groq's AI inference API with function calling capabilities to understand user requests and execute relevant tools.
 
-The application also includes an experimental AI-powered website generation workflow, where the assistant can work with website project files through dedicated file-system tools.
+The application goes beyond simple conversations by supporting mathematical calculations, current weather information, currency exchange rates and experimental AI-powered website generation.
 
-The primary goal of this project is to explore how Large Language Models (LLMs), API integration, tool calling, and full-stack JavaScript development can be combined to build practical AI applications.
+### 🎯 Project Goals
+
+- Build a practical AI-powered application using LLMs.
+- Understand OpenAI-compatible APIs and Groq integration.
+- Implement AI Function Calling and tool execution.
+- Develop REST APIs using Node.js and Express.
+- Explore AI-assisted website generation using file-system operations.
 
 ---
 
-## ✨ Key Features
+## ✨ Features
 
 ### 💬 1. AI-Powered Conversations
-- Intelligent responses powered by Groq AI.
-- Natural language interaction.
-- ChatGPT-inspired conversational interface.
-- Markdown-based AI response rendering.
-- Loading indicators while generating responses.
 
-### 🧠 2. AI Tool Calling
+- Intelligent responses using Groq AI.
+- Natural language conversations.
+- ChatGPT-inspired user interface.
+- Markdown rendering for AI responses.
+- Loading indicators during AI response generation.
 
-The chatbot can invoke external functions based on the user's request.
+### 🧠 2. AI Function Calling
 
-| AI Tool | Functionality |
+The assistant can identify user requests and invoke appropriate tools automatically.
+
+| Tool | Description |
 |---|---|
 | 🧮 Calculator | Addition, subtraction, multiplication, division, modulo and power |
 | 🌤️ Weather | Fetches current weather information for a city |
 | 💱 Currency Exchange | Retrieves currency exchange rates |
 | 📁 File Operations | Creates, reads, writes and lists website project files |
 
-### 🌐 3. AI Website Generation (Experimental)
+### 🌐 3. AI Website Generation
+
+An experimental AI-powered website generation workflow.
+
 - Generate website projects using natural language instructions.
-- Create project directories automatically.
+- Create project directories.
 - Generate HTML, CSS and JavaScript files.
 - Read existing project files.
-- List generated project files.
-- Store generated websites inside a dedicated workspace.
+- List generated website files.
+- Store generated websites in a dedicated workspace.
 
-### 📚 4. Chat History Management
-- Create new chat sessions.
-- Automatically generate chat titles from initial messages.
+### 📚 4. Chat History
+
+- Create new conversations.
+- Automatically generate chat titles.
 - Switch between previous conversations.
-- Store chat sessions using browser LocalStorage.
-- Restore previous sessions after page reload.
+- Save chat sessions using browser LocalStorage.
+- Restore previous conversations after refreshing the page.
 
 ### 🎨 5. Modern User Interface
-- Clean ChatGPT-inspired dark interface.
-- Sidebar with recent conversations.
-- Interactive message input.
+
+- Clean ChatGPT-inspired dark theme.
 - Responsive chat layout.
-- Auto-resizing text input.
-- Enter-to-send and Shift+Enter for new lines.
-- Markdown formatting for AI responses.
+- Sidebar with recent conversations.
+- Auto-resizing message input.
+- Enter to send messages.
+- Shift + Enter for new lines.
+- Markdown-based AI responses.
 
 ### ⚡ 6. Backend & API Integration
+
 - Node.js and Express.js backend.
-- REST API-based communication.
-- Groq API integration through OpenAI SDK.
-- Environment-based API configuration.
-- CORS configuration.
+- REST API architecture.
+- Groq AI integration through OpenAI SDK.
+- Environment variable configuration.
+- CORS support.
 - Backend health-check endpoint.
-- Separate endpoints for chat and website generation.
+- Separate chat and website-generation endpoints.
 
 ---
 
@@ -98,83 +112,67 @@ The chatbot can invoke external functions based on the user's request.
 
 | Technology | Purpose |
 |---|---|
-| HTML5 | Web application structure |
-| CSS3 | Styling and responsive interface |
-| JavaScript (ES6+) | Client-side functionality |
-| LocalStorage | Persistent browser chat sessions |
-| Marked.js | Markdown response rendering |
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive UI |
+| JavaScript (ES6+) | Frontend functionality |
+| LocalStorage | Browser-based chat history |
+| Marked.js | Markdown rendering |
 
 ### Backend
 
 | Technology | Purpose |
 |---|---|
 | Node.js | JavaScript runtime |
-| Express.js | REST API server |
+| Express.js | Backend server and REST APIs |
 | OpenAI SDK | AI API communication |
-| Groq API | LLM inference |
-| dotenv | Environment variable management |
+| dotenv | Environment configuration |
 | CORS | Cross-origin request handling |
 | Node.js File System | Website file operations |
 
-### AI & Models
+### AI & External APIs
 
-| Component | Technology |
+| Service | Purpose |
 |---|---|
-| AI Provider | Groq |
-| Default Model | `openai/gpt-oss-120b` |
-| API Compatibility | OpenAI-compatible API |
-| AI Capability | Function / Tool Calling |
-| Prompt Engineering | System prompts and tool instructions |
+| Groq API | AI inference |
+| GPT-OSS 120B | Default AI model |
+| WeatherAPI | Current weather information |
+| Frankfurter API | Currency exchange rates |
 
 ---
 
 ## 🏗️ System Architecture
 
 ```text
-             ┌──────────────────────┐
-             │        USER          │
-             │   Natural Language   │
-             └──────────┬───────────┘
-                        │
-                        ▼
-             ┌──────────────────────┐
-             │   FRONTEND CLIENT    │
-             │    HTML / CSS / JS   │
-             │                      │
-             │   Chat Interface     │
-             │   LocalStorage       │
-             └──────────┬───────────┘
-                        │
-                     REST API
-                        │
-                        ▼
-             ┌──────────────────────┐
-             │   EXPRESS SERVER     │
-             │     NODE.JS          │
-             └──────────┬───────────┘
-                        │
-                        ▼
-             ┌──────────────────────┐
-             │     GROQ AI API      │
-             │   LLM Inference      │
-             │   Tool Calling       │
-             └──────────┬───────────┘
-                        │
-             ┌──────────┼───────────┐
-             │          │           │
-             ▼          ▼           ▼
-         Calculator  Weather    Currency
-             │          │           │
-             └──────────┼───────────┘
-                        │
-                        ▼
-             ┌──────────────────────┐
-             │   AI GENERATED       │
-             │      RESPONSE        │
-             └──────────┬───────────┘
-                        │
-                        ▼
-                FRONTEND DISPLAY
+             USER
+               |
+               v
+       FRONTEND APPLICATION
+          HTML / CSS / JS
+               |
+               v
+          REST API
+               |
+               v
+        NODE.JS + EXPRESS
+               |
+               v
+          GROQ AI API
+               |
+               v
+       AI FUNCTION CALLING
+               |
+       +-------+--------+
+       |       |        |
+       v       v        v
+   Calculator Weather Currency
+       |       |        |
+       +-------+--------+
+               |
+               v
+        AI RESPONSE
+               |
+               v
+       FRONTEND DISPLAY
 ```
 
 ---
@@ -185,23 +183,23 @@ The chatbot can invoke external functions based on the user's request.
 AI-CHATBOT/
 │
 ├── .github/
-│   └── workflows/             # GitHub Actions workflows
+│   └── workflows/
 │
 ├── frontend/
-│   ├── index.html             # Chatbot interface
-│   └── config.js              # Backend API configuration
+│   ├── index.html
+│   └── config.js
 │
 ├── src/
-│   ├── server.js              # Express server and API routes
-│   └── app.js                 # AI logic, tools and integrations
+│   ├── server.js
+│   └── app.js
 │
-├── generated-sites/           # Generated website workspace
+├── generated-sites/
 │
-├── .env.example               # Environment configuration template
+├── .env.example
 ├── .gitignore
 ├── package.json
 ├── package-lock.json
-├── render.yaml                # Render deployment configuration
+├── render.yaml
 └── README.md
 ```
 
@@ -211,51 +209,66 @@ AI-CHATBOT/
 
 ### Prerequisites
 
-Make sure you have the following installed:
+Make sure you have:
 
-- [Node.js 18+](https://nodejs.org/)
-- npm (Node Package Manager)
+- Node.js 18 or above
+- npm
+- Git
+- VS Code
 - Groq API Key
-- Code Editor (VS Code recommended)
+- WeatherAPI Key (for weather functionality)
 
-### 1. Clone the Repository
+### Step 1: Clone Repository
 
 ```bash
 git clone https://github.com/Sushantt8340/AI-CHATBOT.git
 ```
 
-### 2. Navigate to the Project
+### Step 2: Navigate to Project
 
 ```bash
 cd AI-CHATBOT
 ```
 
-### 3. Install Dependencies
+### Step 3: Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Configure Environment Variables
+### Step 4: Configure Environment Variables
 
 Create a `.env` file in the root directory.
 
 ```env
 GROQ_API_KEY=your_groq_api_key
-
 GROQ_MODEL=openai/gpt-oss-120b
 
 CORS_ORIGIN=http://localhost:5500
 
-# Required for weather tool
-WEATHER_API_KEY=your_weather_api_key
+WEATHER_API_KEY=your_weatherapi_key
 ```
 
-Get your Groq API key:
+Get your API keys:
 
-https://console.groq.com/keys
+- Groq: https://console.groq.com/keys
+- WeatherAPI: https://www.weatherapi.com/
 
-### 5. Start the Backend Server
+### Step 5: Configure Frontend
+
+Open:
+
+```text
+frontend/config.js
+```
+
+Set your local backend URL:
+
+```javascript
+window.CHAT_API_URL = "http://localhost:3000";
+```
+
+### Step 6: Start Backend
 
 Development mode:
 
@@ -269,23 +282,17 @@ Production mode:
 npm start
 ```
 
-The backend server starts at:
+Backend will run at:
 
 ```text
 http://localhost:3000
 ```
 
-### 6. Run the Frontend
+### Step 7: Start Frontend
 
 Open `frontend/index.html` using VS Code Live Server.
 
-Make sure the backend URL in `frontend/config.js` points to your local backend:
-
-```javascript
-window.CHAT_API_URL = "http://localhost:3000";
-```
-
-Now open the frontend in your browser and start chatting!
+Your chatbot is now ready!
 
 ---
 
@@ -293,11 +300,11 @@ Now open the frontend in your browser and start chatting!
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/health` | Check backend server status |
-| POST | `/chat` | Send messages to the AI assistant |
-| POST | `/generate-website` | Request AI-powered website generation |
+| GET | `/health` | Backend health check |
+| POST | `/chat` | Send messages to AI |
+| POST | `/generate-website` | Request website generation |
 
-### Example: Chat API
+### Chat API Example
 
 **Request**
 
@@ -308,7 +315,7 @@ Content-Type: application/json
 
 ```json
 {
-  "message": "What is 25 multiplied by 10?"
+  "message": "Calculate 25 multiplied by 10"
 }
 ```
 
@@ -320,13 +327,13 @@ Content-Type: application/json
 }
 ```
 
-### Example: Health Check
+### Health Check
 
 ```http
 GET /health
 ```
 
-**Response**
+Response:
 
 ```json
 {
@@ -340,84 +347,88 @@ GET /health
 
 1. The user enters a message in the chatbot interface.
 2. JavaScript sends the message to the Express backend.
-3. The backend forwards the conversation to the Groq AI API.
-4. The AI model determines whether a tool is required.
-5. The backend executes the selected tool when requested.
-6. Tool results are sent back to the AI model.
+3. The backend processes the request and communicates with Groq AI.
+4. The AI model determines whether an external tool is required.
+5. If required, the backend executes the selected function.
+6. The tool result is passed back to the AI model.
 7. The AI generates a final response.
-8. The response is displayed in the chat interface.
-9. Conversation sessions are stored in browser LocalStorage.
+8. The frontend displays the response.
+9. Chat sessions are stored in browser LocalStorage.
 
 ---
 
 ## 🚀 Deployment
 
-The application supports a separate frontend and backend deployment architecture.
+The application uses a separate frontend and backend deployment architecture.
 
-### Backend — Render
+### Backend Deployment — Render
 
-The project includes a `render.yaml` configuration for deploying the Node.js backend on Render.
+The repository includes `render.yaml` for Render deployment.
 
-Deployment configuration:
+1. Push your repository to GitHub.
+2. Open Render.
+3. Create a new Blueprint.
+4. Connect your GitHub repository.
+5. Configure the required environment variables.
+6. Deploy the backend service.
 
-- Runtime: Node.js
-- Build Command: `npm install`
-- Start Command: `npm start`
-- Health Check: `/health`
-
-Configure the following environment variables in Render:
+Environment variables:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
 GROQ_MODEL=openai/gpt-oss-120b
-CORS_ORIGIN=https://your-github-pages-origin
+CORS_ORIGIN=https://sushantt8340.github.io
+WEATHER_API_KEY=your_weatherapi_key
 ```
 
-### Frontend — GitHub Pages
+### Frontend Deployment — GitHub Pages
 
-1. Push the project to GitHub.
-2. Enable GitHub Pages for the frontend directory.
-3. Update `frontend/config.js` with the deployed backend URL.
-4. Configure the exact frontend origin in Render's `CORS_ORIGIN`.
+1. Open your GitHub repository.
+2. Navigate to Settings → Pages.
+3. Configure GitHub Pages to deploy the frontend directory.
+4. Update `frontend/config.js` with your deployed backend URL.
+5. Ensure the backend CORS origin matches your frontend URL.
+
+**Important:** Never expose your API keys in frontend JavaScript or commit your `.env` file.
 
 ---
 
 ## 🔐 Security Considerations
 
-- Keep API keys inside environment variables.
-- Never commit `.env` files to GitHub.
+- Store API keys in environment variables.
+- Never upload `.env` files to GitHub.
 - Configure CORS for trusted frontend origins.
-- Keep backend API credentials away from client-side JavaScript.
+- Keep API credentials on the backend.
 - Validate incoming API requests.
-- Restrict generated file operations to the designated workspace.
+- Restrict file operations to the generated website workspace.
 
 ---
 
-## 🎯 Learning Outcomes
+## 🎓 Key Learning Outcomes
 
-This project demonstrates practical implementation of:
+Through this project, I explored:
 
-- Full-stack JavaScript development.
-- REST API development using Express.js.
-- Large Language Model (LLM) integration.
-- Groq API and OpenAI-compatible SDK usage.
+- Full-Stack JavaScript Development.
+- REST API Development.
+- Large Language Model (LLM) Integration.
+- Groq AI and OpenAI-compatible SDK.
 - AI Function Calling and Tool Execution.
-- System Prompt Design.
-- File System Operations using Node.js.
-- Frontend and backend communication.
-- Environment variable management.
-- Application deployment using Render and GitHub Pages.
+- Prompt Engineering.
+- Node.js File System Operations.
+- Frontend and Backend Communication.
+- Environment Variable Management.
+- Application Deployment.
 
 ---
 
 ## 🔮 Future Enhancements
 
-- [ ] Persistent server-side conversation storage.
-- [ ] User authentication and personalized chat history.
+- [ ] Persistent server-side chat storage.
+- [ ] User authentication and authorization.
 - [ ] Streaming AI responses.
 - [ ] Multiple AI model support.
 - [ ] Voice input and speech output.
-- [ ] Improved AI website generation workflow.
+- [ ] Improved website generation workflow.
 - [ ] Code syntax highlighting.
 - [ ] Better error handling and API rate limiting.
 - [ ] File uploads and document-based conversations.
@@ -426,15 +437,23 @@ This project demonstrates practical implementation of:
 
 ## 👨‍💻 Developer
 
-**Sushant Kumar**
+<div align="center">
 
-B.Tech Computer Science & Engineering | Full Stack Developer | AI Enthusiast
+### Sushant Kumar
 
-| Platform | Profile |
-|---|---|
-| GitHub | [Sushantt8340](https://github.com/Sushantt8340) |
-| LinkedIn | [Connect with me](https://linkedin.com/in/sushant777) |
-| LeetCode | [Sushant_Kushwaha](https://leetcode.com/u/Sushant_Kushwaha/) |
+**B.Tech Computer Science & Engineering**
+
+Full Stack Developer | AI Enthusiast
+
+<br/>
+
+[![GitHub](https://img.shields.io/badge/GitHub-Sushantt8340-black?style=for-the-badge&logo=github)](https://github.com/Sushantt8340)
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/sushant777)
+
+[![LeetCode](https://img.shields.io/badge/LeetCode-Profile-orange?style=for-the-badge&logo=leetcode)](https://leetcode.com/u/Sushant_Kushwaha/)
+
+</div>
 
 ---
 
@@ -444,8 +463,8 @@ B.Tech Computer Science & Engineering | Full Stack Developer | AI Enthusiast
 
 *Combining Full-Stack Development with Generative AI.*
 
-**Built with ❤️ by Sushant Kumar**
+**If you like this project, don't forget to ⭐ the repository!**
 
-⭐ If you find this project interesting, consider giving it a star!
+Made with ❤️ by Sushant Kumar
 
 </div>
