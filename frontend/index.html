@@ -255,9 +255,164 @@
                 display: none;
             }
         }
+
+        /* Passkey Lock Overlay */
+        .app-locked .sidebar,
+        .app-locked .main-container {
+            filter: blur(8px);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .passkey-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .passkey-overlay.hidden {
+            display: none;
+        }
+
+        .passkey-card {
+            background-color: var(--sidebar-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 28px 24px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .passkey-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 14px;
+            border-radius: 12px;
+            background-color: rgba(16, 163, 127, 0.15);
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .passkey-title {
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .passkey-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .passkey-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .passkey-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .passkey-input {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 12px 42px 12px 14px;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .passkey-input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .toggle-passkey-btn {
+            position: absolute;
+            right: 10px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 12px;
+            padding: 4px 6px;
+        }
+
+        .passkey-submit-btn {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .passkey-submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .passkey-error {
+            color: #f87171;
+            font-size: 13px;
+            min-height: 18px;
+        }
+
+        .lock-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .lock-btn:hover {
+            background-color: var(--hover-color);
+            color: var(--text-color);
+        }
     </style>
 </head>
-<body>
+<body class="app-locked">
+
+    <!-- Passkey Lock Overlay -->
+    <div class="passkey-overlay" id="passkeyOverlay">
+        <div class="passkey-card">
+            <div class="passkey-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <h2 class="passkey-title">Passkey Required</h2>
+            <p class="passkey-subtitle">Enter your passkey to unlock the AI Assistant</p>
+            <form class="passkey-form" id="passkeyForm">
+                <div class="passkey-input-wrap">
+                    <input type="password" id="passkeyInput" class="passkey-input" placeholder="Enter passkey..." autocomplete="current-password" required>
+                    <button type="button" id="togglePasskeyBtn" class="toggle-passkey-btn">Show</button>
+                </div>
+                <div class="passkey-error" id="passkeyError"></div>
+                <button type="submit" id="passkeySubmitBtn" class="passkey-submit-btn">Unlock</button>
+            </form>
+        </div>
+    </div>
 
     <!-- Sidebar -->
     <div class="sidebar">
@@ -274,6 +429,7 @@
     <div class="main-container">
         <div class="chat-header">
             <span id="headerTitle">ChatGPT AI Assistant</span>
+            <button id="lockAppBtn" class="lock-btn" title="Lock Assistant">Lock</button>
         </div>
 
         <div class="chat-messages" id="chatMessages">
@@ -299,9 +455,87 @@
         const sendBtn = document.getElementById('sendBtn');
         const chatHistoryList = document.getElementById('chatHistoryList');
         const headerTitle = document.getElementById('headerTitle');
+        const passkeyOverlay = document.getElementById('passkeyOverlay');
+        const passkeyForm = document.getElementById('passkeyForm');
+        const passkeyInput = document.getElementById('passkeyInput');
+        const passkeyError = document.getElementById('passkeyError');
+        const passkeySubmitBtn = document.getElementById('passkeySubmitBtn');
+        const togglePasskeyBtn = document.getElementById('togglePasskeyBtn');
+        const lockAppBtn = document.getElementById('lockAppBtn');
 
+        const apiBaseUrl = (window.CHAT_API_URL || '').replace(/\/$/, '');
+        let currentPasskey = sessionStorage.getItem('app_passkey') || '';
         let sessions = JSON.parse(localStorage.getItem('chat_sessions')) || [];
         let currentSessionId = localStorage.getItem('current_session_id') || null;
+
+        function lockApp(errorMessage = '') {
+            currentPasskey = '';
+            sessionStorage.removeItem('app_passkey');
+            document.body.classList.add('app-locked');
+            passkeyOverlay.classList.remove('hidden');
+            passkeyInput.value = '';
+            passkeyError.textContent = errorMessage;
+            setTimeout(() => passkeyInput.focus(), 50);
+        }
+
+        function unlockApp(passkey) {
+            currentPasskey = passkey;
+            sessionStorage.setItem('app_passkey', passkey);
+            document.body.classList.remove('app-locked');
+            passkeyOverlay.classList.add('hidden');
+            passkeyError.textContent = '';
+            initApp();
+        }
+
+        async function verifyPasskey(passkey) {
+            const response = await fetch(`${apiBaseUrl}/verify-passkey`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-passkey': passkey
+                }
+            });
+            return response;
+        }
+
+        togglePasskeyBtn.addEventListener('click', () => {
+            const isHidden = passkeyInput.type === 'password';
+            passkeyInput.type = isHidden ? 'text' : 'password';
+            togglePasskeyBtn.textContent = isHidden ? 'Hide' : 'Show';
+        });
+
+        lockAppBtn.addEventListener('click', () => {
+            lockApp();
+        });
+
+        passkeyForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const entered = passkeyInput.value.trim();
+            if (!entered) {
+                passkeyError.textContent = 'Please enter a passkey.';
+                return;
+            }
+
+            passkeySubmitBtn.disabled = true;
+            passkeySubmitBtn.textContent = 'Checking...';
+            passkeyError.textContent = '';
+
+            try {
+                const response = await verifyPasskey(entered);
+                if (response.ok) {
+                    unlockApp(entered);
+                } else {
+                    const data = await response.json().catch(() => ({}));
+                    passkeyError.textContent = data.error || 'Invalid passkey. Please try again.';
+                    passkeyInput.select();
+                }
+            } catch (error) {
+                passkeyError.textContent = 'Cannot connect to server. Please try again.';
+            } finally {
+                passkeySubmitBtn.disabled = false;
+                passkeySubmitBtn.textContent = 'Unlock';
+            }
+        });
 
         // Initialize App
         function initApp() {
@@ -390,17 +624,23 @@
             const aiMessageDiv = appendMessageNode('Thinking...', 'ai', true);
 
             try {
-                const apiBaseUrl = (window.CHAT_API_URL || '').replace(/\/$/, '');
                 const response = await fetch(`${apiBaseUrl}/chat`, {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        'x-passkey': currentPasskey
                     },
                     body: JSON.stringify({ message: messageText })
                 });
 
                 const data = await response.json();
                 const contentDiv = aiMessageDiv.querySelector('.message-content');
+
+                if (response.status === 401) {
+                    aiMessageDiv.remove();
+                    lockApp('Session expired or invalid passkey. Please unlock again.');
+                    return;
+                }
                 
                 let aiReply = "No response received.";
                 if (response.ok) {
@@ -473,8 +713,23 @@
             );
         }
 
-        // Run on load
-        initApp();
+        // Check passkey on load
+        (async function bootstrap() {
+            if (!currentPasskey) {
+                lockApp();
+                return;
+            }
+            try {
+                const res = await verifyPasskey(currentPasskey);
+                if (res.ok) {
+                    unlockApp(currentPasskey);
+                } else {
+                    lockApp();
+                }
+            } catch {
+                lockApp('Unable to verify passkey with server.');
+            }
+        })();
     </script>
 </body>
 </html>

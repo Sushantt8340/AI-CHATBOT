@@ -11,3 +11,5 @@ services:
         value: https://sushantt8340.github.io
       - key: GROQ_API_KEY
         sync: false
+      - key: APP_PASSKEY
+        sync: false
