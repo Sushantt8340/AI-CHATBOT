@@ -537,40 +537,41 @@
             }
         });
 
+        const WELCOME_MESSAGE = 'Hello! Main aapki kya sahayata kar sakta hoon aaj?';
+
         // Initialize App
         function initApp() {
-            if (sessions.length === 0) {
-                startNewChat();
-            } else {
-                if (!currentSessionId || !sessions.find(s => s.id === currentSessionId)) {
-                    currentSessionId = sessions[0].id;
-                }
+            // Remove any previously saved empty chats that had no user messages
+            sessions = sessions.filter(
+                s => Array.isArray(s.messages) && s.messages.some(m => m.sender === 'user')
+            );
+            localStorage.setItem('chat_sessions', JSON.stringify(sessions));
+
+            if (currentSessionId && sessions.find(s => s.id === currentSessionId)) {
                 loadSession(currentSessionId);
+            } else {
+                startNewChat();
             }
             renderHistory();
         }
 
-        // Start New Chat
+        // Start New Chat (draft state — not saved to sidebar until user sends a message)
         function startNewChat() {
-            const newSession = {
-                id: 'session_' + Date.now(),
-                title: 'New Chat',
-                messages: [
-                    { sender: 'ai', text: 'Hello! Main aapki kya sahayata kar sakta hoon aaj?' }
-                ]
-            };
-            sessions.unshift(newSession);
-            currentSessionId = newSession.id;
-            saveAndRefresh();
-            loadSession(currentSessionId);
+            currentSessionId = null;
+            localStorage.removeItem('current_session_id');
+            headerTitle.textContent = 'ChatGPT AI Assistant';
+            chatMessages.innerHTML = '';
+            appendMessageNode(WELCOME_MESSAGE, 'ai');
+            renderHistory();
         }
 
         // Load specific session
         function loadSession(sessionId) {
-            currentSessionId = sessionId;
-            localStorage.setItem('current_session_id', currentSessionId);
             const session = sessions.find(s => s.id === sessionId);
             if (!session) return;
+
+            currentSessionId = sessionId;
+            localStorage.setItem('current_session_id', currentSessionId);
 
             headerTitle.textContent = session.title;
             chatMessages.innerHTML = '';
@@ -608,12 +609,30 @@
             userInput.style.height = 'auto';
             sendBtn.disabled = true;
 
-            // Update session title if it's the first user message
-            const session = sessions.find(s => s.id === currentSessionId);
-            if (session && session.title === 'New Chat') {
+            let session = currentSessionId ? sessions.find(s => s.id === currentSessionId) : null;
+            if (!session) {
+                session = {
+                    id: 'session_' + Date.now(),
+                    title: messageText.length > 25 ? messageText.substring(0, 25) + '...' : messageText,
+                    messages: [
+                        { sender: 'ai', text: WELCOME_MESSAGE }
+                    ]
+                };
+                sessions.unshift(session);
+                currentSessionId = session.id;
+                localStorage.setItem('current_session_id', currentSessionId);
+                headerTitle.textContent = session.title;
+            } else if (session.title === 'New Chat') {
                 session.title = messageText.length > 25 ? messageText.substring(0, 25) + '...' : messageText;
                 headerTitle.textContent = session.title;
             }
+
+            const priorHistory = session.messages
+                .filter((msg, idx) => !(idx === 0 && msg.sender === 'ai' && msg.text === WELCOME_MESSAGE))
+                .map(msg => ({
+                    role: msg.sender === 'user' ? 'user' : 'assistant',
+                    content: msg.text
+                }));
 
             // Push User Message
             appendMessageNode(messageText, 'user');
@@ -630,7 +649,7 @@
                         'Content-Type': 'application/json',
                         'x-passkey': currentPasskey
                     },
-                    body: JSON.stringify({ message: messageText })
+                    body: JSON.stringify({ message: messageText, history: priorHistory })
                 });
 
                 const data = await response.json();

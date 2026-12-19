@@ -53,8 +53,8 @@ app.post("/verify-passkey", requirePasskey, (_req, res) => {
 
 app.post("/chat", requirePasskey, async (req, res) => {
   try {
-    const { message } = req.body;
-    const response = await chat(message);
+    const { message, history } = req.body;
+    const response = await chat(message, history);
     res.json({ response });
   } catch (error) {
     res.status(500).json({ error: error.message });

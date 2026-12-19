@@ -235,7 +235,7 @@ async function complete(systemPrompt, history, tools, functions, message) {
   }
 }
 
-export function chat(message) {
+export function chat(message, sessionHistory) {
   const allTools = [...chatTools, ...websiteTools];
   const allFunctions = {
     calculate,
@@ -246,7 +246,18 @@ export function chat(message) {
     readFile,
     listFiles,
   };
-  return complete(chatSystemPrompt, chatHistory, allTools, allFunctions, message);
+  const history = Array.isArray(sessionHistory)
+    ? sessionHistory
+        .filter(
+          (item) =>
+            item &&
+            (item.role === "user" || item.role === "assistant") &&
+            typeof item.content === "string" &&
+            item.content.trim().length > 0,
+        )
+        .map((item) => ({ role: item.role, content: item.content }))
+    : chatHistory;
+  return complete(chatSystemPrompt, history, allTools, allFunctions, message);
 }
 
 export async function generateWebsite(message) {
