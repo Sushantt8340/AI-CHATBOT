@@ -28,7 +28,7 @@ Interact with an intelligent assistant, perform calculations, get live weather i
 
 ## 🚀 Live Demo
 
-[🌐 Open AI Chatbot](https://ai-chatbot-xris-onrender.com)
+[🌐 Open AI Chatbot](https://ai-chatbot-xris.onrender.com)
 
 **Experience the AI-powered chatbot live!**
 
