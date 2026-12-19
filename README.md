@@ -22,7 +22,18 @@ Interact with an intelligent assistant, perform calculations, get live weather i
 [GitHub Repository](https://github.com/Sushantt8340/AI-CHATBOT) •
 [LinkedIn](https://linkedin.com/in/sushant777)
 
+</div> 
+
+<div align="center">
+
+## 🚀 Live Demo
+
+[🌐 Open AI Chatbot](https://ai-chatbot-xris-onrender.com)
+
+**Experience the AI-powered chatbot live!**
+
 </div>
+
 
 ---
 
