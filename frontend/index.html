@@ -24,6 +24,19 @@
             --hover-color: #2a2a2a;
         }
 
+        [data-theme="light"] {
+            --bg-color: #ffffff;
+            --sidebar-bg: #f4f4f5;
+            --text-color: #18181b;
+            --text-secondary: #52525b;
+            --input-bg: #f4f4f5;
+            --border-color: #e4e4e7;
+            --user-bubble: #e4e4e7;
+            --ai-bubble: #ffffff;
+            --accent-color: #10a37f;
+            --hover-color: #e4e4e7;
+        }
+
 
         * {
             box-sizing: border-box;
@@ -195,7 +208,7 @@
             bottom: 0;
             left: 0;
             width: 100%;
-            background: linear-gradient(180deg, rgba(33,33,33,0) 0%, var(--bg-color) 50%);
+            background: linear-gradient(180deg, transparent 0%, var(--bg-color) 50%);
             padding: 20px;
             display: flex;
             justify-content: center;
@@ -469,6 +482,14 @@
             color: var(--text-color);
         }
 
+        [data-theme="light"] .passkey-overlay {
+            background: rgba(244, 244, 245, 0.85);
+        }
+
+        [data-theme="light"] .input-box-wrapper {
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
         .speak-btn.speaking {
             border-color: var(--accent-color);
             color: var(--accent-color);
@@ -512,6 +533,7 @@
         <div class="chat-header">
             <span id="headerTitle">ChatGPT AI Assistant</span>
             <div class="header-actions">
+                <button id="themeToggleBtn" class="voice-toggle-btn" title="Switch Light / Night Mode">☀️ Light</button>
                 <button id="autoSpeakBtn" class="voice-toggle-btn" title="Toggle Auto Text-to-Speech">Auto Voice: Off</button>
                 <button id="lockAppBtn" class="lock-btn" title="Lock Assistant">Lock</button>
             </div>
@@ -774,8 +796,27 @@
             scrollToBottom();
         }
 
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
         const autoSpeakBtn = document.getElementById('autoSpeakBtn');
         const micBtn = document.getElementById('micBtn');
+
+        function applyTheme(theme) {
+            if (theme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeToggleBtn.textContent = '🌙 Night';
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                themeToggleBtn.textContent = '☀️ Light';
+            }
+            localStorage.setItem('app_theme', theme);
+        }
+
+        applyTheme(localStorage.getItem('app_theme') || 'dark');
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+        });
         let autoSpeak = localStorage.getItem('auto_speak') === 'true';
         let activeSpeakBtn = null;
 
